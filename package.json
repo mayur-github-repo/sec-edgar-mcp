@@ -1,0 +1,57 @@
+{
+  "name": "sec-edgar-mcp",
+  "version": "0.1.0",
+  "description": "MCP server that lets Claude and other MCP clients look up companies, filings and financial data from the free SEC EDGAR API.",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "sec",
+    "edgar",
+    "xbrl",
+    "claude",
+    "financial-data"
+  ],
+  "author": "Mayur Borse",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "sec-edgar-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mayur-github-repo/sec-edgar-mcp.git"
+  },
+  "homepage": "https://github.com/mayur-github-repo/sec-edgar-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/mayur-github-repo/sec-edgar-mcp/issues"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "smoke": "node scripts/smoke-stdio.mjs",
+    "record-fixtures": "node scripts/record-fixtures.mjs",
+    "prepare": "npm run build",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@vitest/coverage-v8": "^5.1.2",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
